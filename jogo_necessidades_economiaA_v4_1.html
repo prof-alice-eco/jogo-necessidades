@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<title>Jogo das Necessidades – Economia A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary:#2563eb;
+        --primary-dark:#1d4ed8;
+        --accent:#f97316;
+        --text-main:#111827;
+        --text-muted:#4b5563;
+    }
+    *{box-sizing:border-box;}
+    body {
+        font-family:'Poppins', sans-serif;
+        margin:0;
+        padding:0;
+        color:var(--text-main);
+        background-image:url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1350&q=60');
+        background-size:cover;
+        background-position:center;
+        background-attachment:fixed;
+        min-height:100vh;
+    }
+    .overlay{
+        position:fixed;
+        inset:0;
+        background:rgba(255,255,255,0.55);
+        backdrop-filter:blur(4px);
+        z-index:-1;
+    }
+    .container {
+        width:95%;
+        max-width:900px;
+        margin:24px auto;
+        background:white;
+        padding:26px 24px 28px;
+        border-radius:20px;
+        box-shadow:0 18px 40px rgba(0,0,0,0.25);
+        position:relative;
+    }
+    .badge{
+        position:absolute;
+        top:18px;
+        right:18px;
+        background:var(--accent);
+        color:white;
+        padding:4px 10px;
+        border-radius:999px;
+        font-size:11px;
+        font-weight:600;
+        letter-spacing:.05em;
+        text-transform:uppercase;
+    }
+    h1,h2{
+        text-align:center;
+        color:var(--primary-dark);
+        margin:4px 0 16px;
+    }
+    h1{
+        font-size:26px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:8px;
+    }
+    h1 span.emoji{font-size:30px;}
+    h2{font-size:22px;}
+    .subtitle{
+        text-align:center;
+        color:var(--text-muted);
+        font-size:14px;
+        margin-bottom:12px;
+    }
+    .question-box{
+        background:#e0ecff;
+        padding:18px;
+        border-radius:14px;
+        font-size:18px;
+        font-weight:600;
+        margin-top:10px;
+    }
+    .options-wrapper{
+        margin-top:16px;
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+    }
+    button{font-family:inherit;}
+    .option{
+        display:flex;
+        align-items:center;
+        gap:10px;
+        background:white;
+        padding:12px;
+        border-radius:14px;
+        border:2px solid #e5e7eb;
+        cursor:pointer;
+        font-size:16px;
+        font-weight:500;
+        text-align:left;
+        transition:all .18s ease-out;
+    }
+    .option:hover{
+        border-color:var(--primary);
+        background:#eff6ff;
+    }
+    .primary-btn{
+        background:var(--primary);
+        color:white;
+        border:none;
+        padding:11px 20px;
+        font-size:16px;
+        border-radius:999px;
+        cursor:pointer;
+        margin-top:12px;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap:8px;
+        font-weight:600;
+        box-shadow:0 10px 22px rgba(37,99,235,0.55);
+        transition:all .18s ease-out;
+    }
+    .primary-btn:hover{
+        background:var(--primary-dark);
+    }
+    #result{
+        margin-top:16px;
+        padding:18px;
+        background:#ecfdf5;
+        border-radius:14px;
+        font-size:15px;
+    }
+    input[type=text]{
+        width:100%;
+        padding:11px;
+        font-size:16px;
+        border-radius:12px;
+        border:2px solid #e5e7eb;
+        margin-top:6px;
+    }
+    input[type=text]:focus{
+        border-color:var(--primary);
+        outline:none;
+    }
+    .pill{
+        display:inline-block;
+        padding:4px 10px;
+        border-radius:999px;
+        font-size:12px;
+        background:#e0f2fe;
+        color:#0369a1;
+        font-weight:500;
+        margin-top:4px;
+    }
+    .progress{
+        width:100%;
+        height:10px;
+        border-radius:999px;
+        background:#e5e7eb;
+        margin-top:6px;
+        overflow:hidden;
+    }
+    .progress-inner{
+        height:100%;
+        width:0%;
+        border-radius:inherit;
+        background:linear-gradient(90deg,#22c55e,#eab308,#f97316,#ef4444);
+        transition:width .25s ease-out;
+    }
+    ul{padding-left:20px;}
+    li{margin-bottom:10px;}
+    .small-note{
+        font-size:13px;
+        color:var(--text-muted);
+        text-align:center;
+        margin-top:10px;
+    }
+    @media(max-width:600px){
+        .container{margin:12px auto;padding:18px 14px 20px;}
+        h1{font-size:22px;}
+        h2{font-size:18px;}
+        .question-box{font-size:16px;}
+        .option{font-size:15px;}
+    }
+</style>
+</head>
+<body>
+<div class="overlay"></div>
+
+<div class="container" id="startScreen">
+    <div class="badge">Economia A</div>
+    <h1><span class="emoji">🎮</span><span>Jogo das Necessidades</span></h1>
+    <p class="subtitle">Testa os teus conhecimentos sobre necessidades económicas.</p>
+    <label for="studentName"><strong>Escreve o teu nome para começarmos:</strong></label>
+    <input type="text" id="studentName" placeholder="Ex.: Ana, João, Rita…">
+    <button class="primary-btn" onclick="startGame()">Começar jogo ▶</button>
+    <p class="small-note">No final vais ver a tua pontuação e ter explicações simples das questões em que errares.</p>
+</div>
+
+<div class="container" id="gameScreen" style="display:none;">
+    <div class="badge">Questões</div>
+    <h2 id="questionTitle"></h2>
+    <p class="pill" id="questionTag"></p>
+    <div class="progress">
+        <div class="progress-inner" id="progressInner"></div>
+    </div>
+    <div class="question-box" id="questionText"></div>
+    <div class="options-wrapper" id="options"></div>
+</div>
+
+<div class="container" id="resultScreen" style="display:none;">
+    <div class="badge">Resultados</div>
+    <h2>Resultados finais 🎉</h2>
+    <div id="result"></div>
+    <button class="primary-btn" onclick="location.reload()">Jogar novamente 🔁</button>
+</div>
+
+<script>
+// QUESTÕES
+const questions = [
+    // 5 — Quanto à importância
+    { q:"Comer uma refeição equilibrada corresponde a uma necessidade…",
+      options:["Primária","Secundária","Terciária"], correct:"Primária",
+      exp:"É essencial à sobrevivência.", tag:"Classificação quanto à importância" },
+
+    { q:"Comprar roupas da moda corresponde a…",
+      options:["Primária","Secundária","Terciária"], correct:"Secundária",
+      exp:"Contribui para o bem-estar mas não é vital.", tag:"Classificação quanto à importância" },
+
+    { q:"Viajar nas férias de verão é uma necessidade…",
+      options:["Primária","Secundária","Terciária"], correct:"Secundária",
+      exp:"Contribui para o bem-estar e descanso, mas não é essencial à sobrevivência.", tag:"Classificação quanto à importância" },
+
+    { q:"Ir ao médico fazer um check-up corresponde a…",
+      options:["Primária","Secundária","Terciária"], correct:"Primária",
+      exp:"Cuidados essenciais de saúde.", tag:"Classificação quanto à importância" },
+
+    { q:"Assistir a séries numa plataforma digital corresponde a…",
+      options:["Primária","Secundária","Terciária"], correct:"Terciária",
+      exp:"É supérflua e substituível por outros meios de lazer.", tag:"Classificação quanto à importância" },
+
+    // 5 — Individuais vs Coletivas
+    { q:"O acesso à vacinação é uma necessidade…",
+      options:["Individual","Coletiva"], correct:"Coletiva",
+      exp:"Protege a pessoa e também toda a sociedade (imunidade de grupo).", tag:"Necessidades individuais e coletivas" },
+
+    { q:"Tomar banho diariamente corresponde a uma necessidade…",
+      options:["Individual","Coletiva"], correct:"Individual",
+      exp:"Relaciona-se com a higiene e cuidado pessoal.", tag:"Necessidades individuais e coletivas" },
+
+    { q:"A segurança pública é uma necessidade…",
+      options:["Individual","Coletiva"], correct:"Coletiva",
+      exp:"É organizada pela sociedade através do Estado e forças de segurança.", tag:"Necessidades individuais e coletivas" },
+
+    { q:"Dormir para recuperar energia corresponde a uma necessidade…",
+      options:["Individual","Coletiva"], correct:"Individual",
+      exp:"É uma necessidade biológica de cada pessoa.", tag:"Necessidades individuais e coletivas" },
+
+    { q:"Ter saneamento básico corresponde a uma necessidade…",
+      options:["Individual","Coletiva"], correct:"Coletiva",
+      exp:"Depende de infraestruturas coletivas criadas pela sociedade.", tag:"Necessidades individuais e coletivas" },
+
+    // 5 — Características das necessidades
+    { q:"Escolher entre água e sumo para satisfazer a sede é exemplo de…",
+      options:["Substituibilidade","Saciabilidade","Multiplicidade","Relatividade"],
+      correct:"Substituibilidade",
+      exp:"Vários bens diferentes podem satisfazer a mesma necessidade (matar a sede).", tag:"Características das necessidades" },
+
+    { q:"À medida que satisfaço uma necessidade, a vontade de a continuar a satisfazer vai diminuindo. Isto é…",
+      options:["Substituibilidade","Saciabilidade","Multiplicidade","Relatividade"],
+      correct:"Saciabilidade",
+      exp:"Quando a necessidade é satisfeita, a sua intensidade vai diminuindo até praticamente desaparecer.", tag:"Características das necessidades" },
+
+    { q:"Para fazer uma refeição precisas de prato, talheres, comida e bebida. Isto mostra…",
+      options:["Substituibilidade","Saciabilidade","Multiplicidade","Relatividade"],
+      correct:"Multiplicidade",
+      exp:"Uma necessidade leva à utilização de vários bens associados.", tag:"Características das necessidades" },
+
+    { q:"No verão queres gelados e no inverno bebidas quentes. Isto é…",
+      options:["Substituibilidade","Saciabilidade","Multiplicidade","Relatividade"],
+      correct:"Relatividade",
+      exp:"As necessidades variam consoante o tempo (estações) e o espaço (locais).", tag:"Características das necessidades" },
+
+    { q:"Para comunicar podes usar chamada, mensagem, videochamada ou e-mail. Isto mostra…",
+      options:["Substituibilidade","Saciabilidade","Multiplicidade","Relatividade"],
+      correct:"Substituibilidade",
+      exp:"Diferentes meios podem substituir-se na satisfação da necessidade de comunicar.", tag:"Características das necessidades" }
+];
+
+let current = 0;
+let score = 0;
+let answers = [];
+let student = "";
+
+// UTILIDADES
+function shuffle(array){
+    const copy = [...array];
+    for(let i = copy.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+// INÍCIO DO JOGO
+function startGame(){
+    student = document.getElementById("studentName").value.trim();
+    if(!student){
+        alert("Escreve o teu nome!");
+        return;
+    }
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("gameScreen").style.display = "block";
+    loadQuestion();
+}
+
+// CARREGAR PERGUNTA
+function loadQuestion(){
+    const q = questions[current];
+    document.getElementById("questionTitle").innerText = `Questão ${current+1} de ${questions.length}`;
+    document.getElementById("questionText").innerText = q.q;
+    document.getElementById("questionTag").innerText = q.tag;
+
+    const progress = (current / questions.length) * 100;
+    document.getElementById("progressInner").style.width = progress + "%";
+
+    const optDiv = document.getElementById("options");
+    optDiv.innerHTML = "";
+    const shuffled = shuffle(q.options);
+
+    shuffled.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.innerText = opt;
+        btn.onclick = () => selectOption(opt);
+        optDiv.appendChild(btn);
+    });
+}
+
+// RESPONDER
+function selectOption(opt){
+    const q = questions[current];
+    answers.push({
+        pergunta: q.q,
+        resposta: opt,
+        correta: q.correct,
+        explicacao: q.exp,
+        tag: q.tag
+    });
+    if(opt === q.correct) score++;
+
+    current++;
+    if(current < questions.length){
+        loadQuestion();
+    } else {
+        finishGame();
+    }
+}
+
+// FINAL
+function finishGame(){
+    document.getElementById("gameScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "block";
+
+    document.getElementById("progressInner").style.width = "100%";
+
+    let html = `<h3>${student}, acertaste <strong>${score}</strong> em <strong>${questions.length}</strong> questões.</h3>`;
+    if(score === questions.length){
+        html += "<p>Brutal! 👏 Respondeste corretamente a tudo. Estás um/a mestre das necessidades económicas.</p>";
+    } else if(score >= 11){
+        html += "<p>Muito bom! 😄 Tens o tema bem consolidado, só falta rever alguns pormenores.</p>";
+    } else if(score >= 7){
+        html += "<p>Nada mau! 💪 Já tens boa base, mas vale a pena rever a matéria.</p>";
+    } else {
+        html += "<p>É um bom ponto de partida. 👍 Revê as classificações e características das necessidades e tenta novamente.</p>";
+    }
+
+    const incorretas = answers.filter(a => a.resposta !== a.correta);
+    if(incorretas.length > 0){
+        html += "<h4>Questões a rever:</h4><ul>";
+        incorretas.forEach(a => {
+            html += `<li><strong>${a.pergunta}</strong><br>
+            Tema: <em>${a.tag}</em><br>
+            A tua resposta: ${a.resposta}<br>
+            Correta: <strong>${a.correta}</strong><br>
+            Explicação: ${a.explicacao}</li>`;
+        });
+        html += "</ul>";
+    }
+
+    document.getElementById("result").innerHTML = html;
+
+    // Enviar respostas para Sheets
+    sendToSheets();
+}
+
+// ENVIO PARA GOOGLE SHEETS
+function sendToSheets(){
+    const url = "https://script.google.com/macros/s/AKfycbzCp9bGSQVs7pwS2RsR7epOjI5b-AaMgPSHBCSaaKidw4b2h2rkxQFM2YbcCObsxs7k/exec"; // SUBSTITUIR PELO LINK DO WEBAPP
+    
+
+    fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            nome: student,
+            pontuacao: score,
+            respostas: answers
+        })
+    });
+}
+</script>
+
+</body>
+</html>
